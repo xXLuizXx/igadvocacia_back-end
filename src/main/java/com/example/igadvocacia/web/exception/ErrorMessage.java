@@ -1,5 +1,6 @@
 package com.example.igadvocacia.web.exception;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
 import lombok.ToString;
@@ -19,6 +20,7 @@ public class ErrorMessage {
     private String method;
     private String statusText;
     private int status;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private Map<String, String> errors;
 
     public ErrorMessage() {

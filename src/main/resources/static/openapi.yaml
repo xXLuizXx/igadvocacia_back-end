@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: IG Advocacia API
+  description: API de gerenciamento de usuários do sistema IG Advocacia.
+  version: 0.0.1
+
+servers:
+  - url: /
+
+tags:
+  - name: User
+    description: Operações de usuários
+
+paths:
+  /api/v1/users:
+    post:
+      tags: [User]
+      summary: Criar usuário
+      description: Cria um novo usuário.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateDTO'
+      responses:
+        '201':
+          description: Usuário criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDTO'
+        '409':
+          description: Usuário já cadastrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+        '422':
+          description: Dados inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+
+    # TODO: documentar GET /api/v1/users (listar usuários) seguindo o mesmo padrão do POST acima.
+
+  # TODO: documentar /api/v1/users/{id}
+  #   get:  buscar por id
+  #   patch: alterar senha
+
+components:
+  schemas:
+    UserCreateDTO:
+      type: object
+      required: [nameUser, sobrenomeUser, emailUser, passwordUser]
+      properties:
+        nameUser:
+          type: string
+        sobrenomeUser:
+          type: string
+        emailUser:
+          type: string
+          format: email
+        passwordUser:
+          type: string
+          minLength: 6
+          maxLength: 8
+        avatarUser:
+          type: string
+
+    UserResponseDTO:
+      type: object
+      properties:
+        idUser:
+          type: integer
+          format: int64
+        role:
+          type: string
+        nameUser:
+          type: string
+        sobrenomeUser:
+          type: string
+        emailUser:
+          type: string
+        avatarUser:
+          type: string
+
+    # TODO: documentar UserPasswordDTO (usado no PATCH de troca de senha).
+
+    ErrorMessage:
+      type: object
+      properties:
+        path:
+          type: string
+        message:
+          type: string
+        method:
+          type: string
+        statusText:
+          type: string
+        status:
+          type: integer
+        errors:
+          type: object
+          additionalProperties:
+            type: string

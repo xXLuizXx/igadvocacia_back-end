@@ -1,0 +1,32 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    active: test
+  web:
+    locale-resolver: fixed
+    locale: pt_BR
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  swagger-ui:
+    path: /docs-igadvocacia.html
+    url: /openapi.yaml
+
+jwt:
+  secret: ${JWT_SECRET}
+  expire-days: ${JWT_EXPIRE_DAYS:0}
+  expire-hours: ${JWT_EXPIRE_HOURS:0}
+  expire-minutes: ${JWT_EXPIRE_MINUTES:5}

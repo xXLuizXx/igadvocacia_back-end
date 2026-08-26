@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -13,7 +18,8 @@ import java.util.Objects;
 @Getter @Setter @NoArgsConstructor
 @Entity
 @Table(name = "users")
-public class User implements Serializable {
+@EntityListeners(AuditingEntityListener.class)
+public class Users implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,14 +38,23 @@ public class User implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
     private Role role = Role.ROLE_ADV;
+    @CreatedDate
     @Column(name = "dataCriacao")
     private LocalDateTime dataCriacao;
+    @LastModifiedDate
     @Column(name = "dataModificacao")
     private LocalDateTime dataModificacao;
+    @CreatedBy
     @Column(name = "criadoPor")
     private String criadoPor;
+    @LastModifiedBy
     @Column(name = "alteradoPor")
     private String alteradoPor;
+
+    public Users orElseThrow(Object o) {
+        return null;
+    }
+
     public enum Role{
         ROLE_ADMIN, ROLE_ADV, ROLE_SEC
     }
@@ -47,7 +62,7 @@ public class User implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof User user)) return false;
+        if (!(o instanceof Users user)) return false;
         return Objects.equals(getIdUser(), user.getIdUser());
     }
 

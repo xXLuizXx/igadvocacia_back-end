@@ -1,6 +1,6 @@
 package com.example.igadvocacia.web.dtos.mapper;
 
-import com.example.igadvocacia.entities.User;
+import com.example.igadvocacia.entities.Users;
 import com.example.igadvocacia.web.dtos.UserCreateDTO;
 import com.example.igadvocacia.web.dtos.UserResponseDTO;
 import org.modelmapper.ModelMapper;
@@ -11,13 +11,13 @@ import java.util.stream.Collectors;
 
 public class UserMapper {
 
-    public static User toUser(UserCreateDTO userCreateDTO){
-        return new ModelMapper().map(userCreateDTO, User.class);
+    public static Users toUser(UserCreateDTO userCreateDTO){
+        return new ModelMapper().map(userCreateDTO, Users.class);
     }
 
-    public static UserResponseDTO toDTO(User user){
+    public static UserResponseDTO toDTO(Users user){
         String role = user.getRole().name().substring("ROLE_".length());
-        PropertyMap<User, UserResponseDTO> props = new PropertyMap<User, UserResponseDTO>() {
+        PropertyMap<Users, UserResponseDTO> props = new PropertyMap<Users, UserResponseDTO>() {
             @Override
             protected void configure() {
                 map().setRole(role);
@@ -29,7 +29,7 @@ public class UserMapper {
         return mapper.map(user, UserResponseDTO.class);
     }
 
-    public static List<UserResponseDTO> toList(List<User> users){
+    public static List<UserResponseDTO> toList(List<Users> users){
         return users.stream().map(user -> toDTO(user)).collect(Collectors.toList());
     }
 

@@ -1,7 +1,16 @@
 package com.example.igadvocacia.repositories;
 
-import com.example.igadvocacia.entities.User;
+import com.example.igadvocacia.entities.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface UserRespository extends JpaRepository<User, Long> {
+import java.util.Optional;
+
+public interface UserRespository extends JpaRepository<Users, Long> {
+
+    Optional<Users> findByEmailUser(String emailUser);
+
+    @Query("SELECT u.role FROM Users u WHERE u.emailUser = :emailUser")
+    Users.Role findRoleByEmail(@Param("emailUser") String email);
 }
