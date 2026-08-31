@@ -1,9 +1,7 @@
 package com.example.igadvocacia.entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -15,9 +13,14 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 
-@Getter @Setter @NoArgsConstructor
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Entity
 @Table(name = "users")
+@Builder
 @EntityListeners(AuditingEntityListener.class)
 public class Users implements Serializable {
 
@@ -37,6 +40,7 @@ public class Users implements Serializable {
     private String avatarUser;
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
+    @Builder.Default
     private Role role = Role.ROLE_ADV;
     @CreatedDate
     @Column(name = "dataCriacao")

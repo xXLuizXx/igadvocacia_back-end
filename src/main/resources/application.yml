@@ -1,4 +1,10 @@
 spring:
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problem-details:
+      enabled: true
   config:
     import: optional:file:.env[.properties]
   profiles:
@@ -30,3 +36,4 @@ jwt:
   expire-days: ${JWT_EXPIRE_DAYS:0}
   expire-hours: ${JWT_EXPIRE_HOURS:0}
   expire-minutes: ${JWT_EXPIRE_MINUTES:5}
+

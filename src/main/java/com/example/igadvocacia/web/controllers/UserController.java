@@ -40,7 +40,7 @@ public class UserController {
     @PatchMapping("/{id}")
     public ResponseEntity<Void> updatePassword(@PathVariable Long id, @Valid @RequestBody UserPasswordDTO dto){
         log.info("Iniciando processo de alteração senha para o usuário de id {}", id);
-        Users userUpdadePassword= userService.editarSenha(id, dto.getPasswordUser(), dto.getNewPasswordUser(), dto.getConfirmPasswordUser());
+        Users userUpdadePassword= userService.editarSenha(id, dto.passwordUser(), dto.newPasswordUser(), dto.confirmPasswordUser());
 
         return ResponseEntity.noContent().build();
     }

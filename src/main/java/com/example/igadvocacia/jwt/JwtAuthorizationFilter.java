@@ -20,6 +20,7 @@ import java.io.IOException;
 public class JwtAuthorizationFilter extends OncePerRequestFilter {
 
     private final UserDetailsServiceImplInterface userDetailsService;
+    private final JwtUtils jwtUtils;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -32,14 +33,14 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
             return;
         }
 
-        if(!JwtUtils.tokenIsValid(token)){
+        if(!jwtUtils.tokenIsValid(token)){
             log.warn("Jwt token está invalido ou expirado");
             filterChain.doFilter(request, response);
 
             return;
         }
 
-        String userEmail = JwtUtils.getUserFromToken(token);
+        String userEmail = jwtUtils.getUserFromToken(token);
 
         toAuthenticated(request, userEmail);
 

@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 class UserDetailsServiceImpl implements UserDetailsService, UserDetailsServiceImplInterface {
 
     private final UserServiceInterface userService;
+    private final JwtUtils jwtUtils;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -34,6 +35,6 @@ class UserDetailsServiceImpl implements UserDetailsService, UserDetailsServiceIm
         Users.Role role = userService.getRoleEmail(email);
 
         log.info("Role encontrada {}", role);
-        return JwtUtils.createToken(email, role.name().substring("ROLE_".length()));
+        return jwtUtils.createToken(email, role.name().substring("ROLE_".length()));
     }
 }

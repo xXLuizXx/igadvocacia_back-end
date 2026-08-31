@@ -35,13 +35,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorMessage'
+                $ref: '#/components/schemas/ProblemDetail'
         '422':
           description: Dados inválidos
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorMessage'
+                $ref: '#/components/schemas/ProblemDetail'
 
     # TODO: documentar GET /api/v1/users (listar usuários) seguindo o mesmo padrão do POST acima.
 
@@ -88,7 +88,7 @@ components:
 
     # TODO: documentar UserPasswordDTO (usado no PATCH de troca de senha).
 
-    ErrorMessage:
+    ProblemDetail:
       type: object
       properties:
         path:

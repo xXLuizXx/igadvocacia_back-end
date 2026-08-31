@@ -1,6 +1,7 @@
 package com.example.igadvocacia.config;
 
 import com.example.igadvocacia.jwt.JwtAuthorizationFilter;
+import com.example.igadvocacia.jwt.JwtUtils;
 import com.example.igadvocacia.services.UserDetailsServiceImplInterface;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,7 +24,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 public class SpringSecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsServiceImplInterface userDetailsService) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsServiceImplInterface userDetailsService, JwtUtils jwtUtils) throws Exception {
         return http
                 .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
@@ -37,7 +38,7 @@ public class SpringSecurityConfig {
                 ).sessionManagement(
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 ).addFilterBefore(
-                        jwtAuthorizationFilter(userDetailsService), UsernamePasswordAuthenticationFilter.class
+                        jwtAuthorizationFilter(userDetailsService, jwtUtils), UsernamePasswordAuthenticationFilter.class
                 ).build();
     }
 
@@ -52,7 +53,7 @@ public class SpringSecurityConfig {
     }
 
     @Bean
-    public JwtAuthorizationFilter jwtAuthorizationFilter(UserDetailsServiceImplInterface userDetailsService){
-        return new JwtAuthorizationFilter(userDetailsService);
+    public JwtAuthorizationFilter jwtAuthorizationFilter(UserDetailsServiceImplInterface userDetailsService, JwtUtils jwtUtils){
+        return new JwtAuthorizationFilter(userDetailsService, jwtUtils);
     }
 }
