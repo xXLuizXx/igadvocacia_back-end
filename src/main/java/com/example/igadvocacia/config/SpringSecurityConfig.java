@@ -1,5 +1,6 @@
 package com.example.igadvocacia.config;
 
+import com.example.igadvocacia.jwt.JwtAuthenticationEntrypoint;
 import com.example.igadvocacia.jwt.JwtAuthorizationFilter;
 import com.example.igadvocacia.jwt.JwtUtils;
 import com.example.igadvocacia.services.UserDetailsServiceImplInterface;
@@ -39,7 +40,10 @@ public class SpringSecurityConfig {
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 ).addFilterBefore(
                         jwtAuthorizationFilter(userDetailsService, jwtUtils), UsernamePasswordAuthenticationFilter.class
-                ).build();
+                ).exceptionHandling(httpSecurityExceptionHandlingConfigurer -> httpSecurityExceptionHandlingConfigurer
+                        .authenticationEntryPoint(new JwtAuthenticationEntrypoint())
+                )
+                .build();
     }
 
     @Bean
