@@ -1,8 +1,8 @@
-package io.github.luizfernandofonseca.igadvocacia.web.dtos.mapper;
+package io.github.luizfernandofonseca.igadvocacia.web.dtos.user.mapper;
 
 import io.github.luizfernandofonseca.igadvocacia.entities.Users;
-import io.github.luizfernandofonseca.igadvocacia.web.dtos.UserCreateDTO;
-import io.github.luizfernandofonseca.igadvocacia.web.dtos.UserResponseDTO;
+import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.UserCreateDTO;
+import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.UserResponseDTO;
 
 import java.util.List;
 

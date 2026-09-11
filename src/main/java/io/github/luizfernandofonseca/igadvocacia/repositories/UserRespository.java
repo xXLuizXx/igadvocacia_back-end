@@ -13,4 +13,5 @@ public interface UserRespository extends JpaRepository<Users, Long> {
 
     @Query("SELECT u.role FROM Users u WHERE u.emailUser = :emailUser")
     Users.Role findRoleByEmail(@Param("emailUser") String email);
+
 }

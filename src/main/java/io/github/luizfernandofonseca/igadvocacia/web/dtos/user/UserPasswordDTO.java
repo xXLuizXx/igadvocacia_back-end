@@ -1,8 +1,7 @@
-package io.github.luizfernandofonseca.igadvocacia.web.dtos;
+package io.github.luizfernandofonseca.igadvocacia.web.dtos.user;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.*;
 
 public record UserPasswordDTO(
         @NotBlank(message = "É obrigatório inserir uma senha!")

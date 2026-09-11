@@ -2,7 +2,7 @@ package io.github.luizfernandofonseca.igadvocacia.web.controllers;
 
 import io.github.luizfernandofonseca.igadvocacia.jwt.JwtToken;
 import io.github.luizfernandofonseca.igadvocacia.services.UserDetailsServiceImplInterface;
-import io.github.luizfernandofonseca.igadvocacia.web.dtos.UserLoginDTO;
+import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.UserLoginDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;

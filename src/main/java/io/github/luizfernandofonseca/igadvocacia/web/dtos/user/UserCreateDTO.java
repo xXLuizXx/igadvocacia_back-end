@@ -1,10 +1,8 @@
-package io.github.luizfernandofonseca.igadvocacia.web.dtos;
+package io.github.luizfernandofonseca.igadvocacia.web.dtos.user;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.*;
 
 public record UserCreateDTO (
         @NotBlank(message = "É obrigatório inserir o primeiro nome!")

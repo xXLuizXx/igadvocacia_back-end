@@ -20,6 +20,8 @@ tags:
     description: Emissão de token JWT
   - name: Usuários
     description: Operações de usuários
+  - name: Processos
+    description: Operações de processos jurídicos
 
 paths:
   /api/v1/auth:
@@ -170,6 +172,52 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
 
+  /api/v1/processes/create-processe:
+    post:
+      tags: [Processos]
+      summary: Cadastrar processo
+      description: >-
+        Cria um novo processo vinculado a um ou mais advogados. Requer perfil
+        `ADV` ou `SEC`. O `numberProcess` deve ser único; cada id em
+        `userAdvocateIds` precisa corresponder a um usuário existente.
+      security:
+        - security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessCreateDTO'
+      responses:
+        '201':
+          description: Processo criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessReponseDTO'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Um ou mais ids de advogado informados não existem
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '409':
+          description: Já existe um processo cadastrado com esse número
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '422':
+          description: Dados inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
 components:
   securitySchemes:
     security:
@@ -275,6 +323,52 @@ components:
         emailUser:
           type: string
         avatarUser:
+          type: string
+
+    ProcessCreateDTO:
+      type: object
+      required: [numberProcess, userAdvocateIds]
+      properties:
+        numberProcess:
+          type: string
+          minLength: 20
+          maxLength: 20
+          description: Número único do processo, com 20 caracteres.
+        customer:
+          type: string
+        opposingParty:
+          type: array
+          items:
+            type: string
+        userAdvocateIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: Ids dos advogados a serem vinculados ao processo.
+        vara:
+          type: string
+        description_process:
+          type: string
+
+    ProcessReponseDTO:
+      type: object
+      properties:
+        numberProcess:
+          type: string
+        customer:
+          type: string
+        opposingParty:
+          type: array
+          items:
+            type: string
+        userAdvocate:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserResponseDTO'
+        vara:
+          type: string
+        description_process:
           type: string
 
     ProblemDetail:

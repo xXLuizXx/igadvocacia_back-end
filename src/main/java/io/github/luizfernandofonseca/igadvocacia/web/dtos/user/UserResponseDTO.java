@@ -1,6 +1,4 @@
-package io.github.luizfernandofonseca.igadvocacia.web.dtos;
-
-import lombok.*;
+package io.github.luizfernandofonseca.igadvocacia.web.dtos.user;
 
 public record UserResponseDTO (
         Long idUser,

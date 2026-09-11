@@ -1,7 +1,7 @@
 package io.github.luizfernandofonseca.igadvocacia;
 
-import io.github.luizfernandofonseca.igadvocacia.web.dtos.UserCreateDTO;
-import io.github.luizfernandofonseca.igadvocacia.web.dtos.UserResponseDTO;
+import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.UserCreateDTO;
+import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.UserResponseDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

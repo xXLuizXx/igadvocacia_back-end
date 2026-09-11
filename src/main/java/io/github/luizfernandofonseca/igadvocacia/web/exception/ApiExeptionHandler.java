@@ -2,6 +2,7 @@ package io.github.luizfernandofonseca.igadvocacia.web.exception;
 
 import io.github.luizfernandofonseca.igadvocacia.exeption.EntityNotFoundException;
 import io.github.luizfernandofonseca.igadvocacia.exeption.InvalidPasswordException;
+import io.github.luizfernandofonseca.igadvocacia.exeption.NumberProcesseUniqueViolateException;
 import io.github.luizfernandofonseca.igadvocacia.exeption.UserUniqueViolationExeption;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -28,7 +29,7 @@ public class ApiExeptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
-    @ExceptionHandler(UserUniqueViolationExeption.class)
+    @ExceptionHandler({UserUniqueViolationExeption.class, NumberProcesseUniqueViolateException.class})
     public ProblemDetail userUniqueViolationExeption(RuntimeException ex, HttpServletRequest request){
         log.error("Api error - ", ex);
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());

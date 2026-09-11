@@ -46,7 +46,7 @@ em um só lugar e avisando **antes** do vencimento.
 ## Visão do sistema
 
 - **Cadastro de processos** do escritório, com número CNJ, tribunal/vara, cliente, parte
-  contrária e advogado responsável.
+  contrária, observações do processo e advogado responsável.
 - **Controle de prazos**: cada prazo tem descrição, processo vinculado, advogado
   responsável e **data de vencimento** (informada pelo advogado).
 - **Controle de audiências**: tipo, processo, local/link e data-hora.
