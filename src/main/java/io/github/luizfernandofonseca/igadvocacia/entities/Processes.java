@@ -2,6 +2,7 @@ package io.github.luizfernandofonseca.igadvocacia.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.BatchSize;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -35,6 +36,7 @@ public class Processes implements Serializable {
     @ElementCollection
     @CollectionTable(name = "process_opposingParties", joinColumns = @JoinColumn(name = "idProcess"))
     @Column(name = "opposingParty", length = 30)
+    @BatchSize(size = 20)
     private List<String> opposingParty;
 
     @ManyToMany
@@ -43,6 +45,7 @@ public class Processes implements Serializable {
             joinColumns = @JoinColumn(name = "process_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
+    @BatchSize(size = 20)
     private List<Users> userAdvocate;
 
     @Column(name = "vara", length = 30)

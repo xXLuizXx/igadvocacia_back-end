@@ -4,13 +4,16 @@ import io.github.luizfernandofonseca.igadvocacia.entities.Processes;
 import io.github.luizfernandofonseca.igadvocacia.entities.Users;
 import io.github.luizfernandofonseca.igadvocacia.exeption.EntityNotFoundException;
 import io.github.luizfernandofonseca.igadvocacia.exeption.NumberProcesseUniqueViolateException;
-import io.github.luizfernandofonseca.igadvocacia.repositories.ProcessRepository;
-import io.github.luizfernandofonseca.igadvocacia.repositories.UserRespository;
+import io.github.luizfernandofonseca.igadvocacia.repository.ProcessRepository;
+import io.github.luizfernandofonseca.igadvocacia.repository.UserRespository;
+import io.github.luizfernandofonseca.igadvocacia.repository.projection.process.ProcessProjection;
 import io.github.luizfernandofonseca.igadvocacia.services.ProcessServiceInterface;
 import io.github.luizfernandofonseca.igadvocacia.web.dtos.processe.ProcessCreateDTO;
 import io.github.luizfernandofonseca.igadvocacia.web.dtos.processe.mapper.ProcessMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +24,7 @@ import java.util.List;
 @Service
 public class ProcessService implements ProcessServiceInterface {
 
-    private final ProcessRepository processeRepository;
+    private final ProcessRepository processRepository;
     private final UserRespository userRespository;
 
     @Transactional
@@ -29,11 +32,11 @@ public class ProcessService implements ProcessServiceInterface {
         Processes processes = ProcessMapper.toProcess(processeCreateDTO);
         processes.setUserAdvocate(getAdvocatesById(processeCreateDTO.userAdvocateIds()));
 
-        if(processeRepository.existsByNumberProcess(processes.getNumberProcess())){
+        if(processRepository.existsByNumberProcess(processes.getNumberProcess())){
             throw new NumberProcesseUniqueViolateException(String.format("Processo de número '%s' já cadastrado. Favor verificar!",processes.getNumberProcess()));
         }
 
-        return processeRepository.save(processes);
+        return processRepository.save(processes);
     }
 
     public List<Users> getAdvocatesById(List<Long> idsUsers){
@@ -45,5 +48,21 @@ public class ProcessService implements ProcessServiceInterface {
         }
 
         return usersEncontrados;
+    }
+
+    public Page<ProcessProjection> getAllProcessForAdvocate(Long advocateId, Pageable pageable){
+        log.info("Id recebido: {}", advocateId);
+        var advocateExist = userRespository.findById(advocateId);
+
+        log.info("Advogado encontrado: {}", advocateExist);
+        Page<ProcessProjection> processesForAdvocate;
+
+        if(advocateExist.isPresent()){
+            processesForAdvocate = processRepository.findByUserAdvocate_IdUser(advocateId, pageable);
+        }else{
+            throw new EntityNotFoundException("Advogado inexistente");
+        }
+
+        return processesForAdvocate;
     }
 }
