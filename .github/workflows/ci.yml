@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # Postgres descartável, só para os testes (equivalente ao docker-compose local)
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: ig_advocacia
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # Faz o papel do .env (que não vai para o GitHub)
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/ig_advocacia
+      DB_USERNAME: ci
+      DB_PASSWORD: ci
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      JWT_EXPIRE_DAYS: 0
+      JWT_EXPIRE_HOURS: 0
+      JWT_EXPIRE_MINUTES: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build e testes (unitários + integração)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B verify
