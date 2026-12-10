@@ -1,4 +1,4 @@
-package io.github.luizfernandofonseca.igadvocacia.repositories;
+package io.github.luizfernandofonseca.igadvocacia.repository;
 
 import io.github.luizfernandofonseca.igadvocacia.entities.Users;
 import org.springframework.data.jpa.repository.JpaRepository;

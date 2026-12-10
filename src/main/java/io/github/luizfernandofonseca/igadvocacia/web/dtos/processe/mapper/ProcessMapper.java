@@ -5,6 +5,7 @@ import io.github.luizfernandofonseca.igadvocacia.web.dtos.processe.ProcessCreate
 import io.github.luizfernandofonseca.igadvocacia.web.dtos.processe.ProcessReponseDTO;
 import io.github.luizfernandofonseca.igadvocacia.web.dtos.user.mapper.UserMapper;
 
+
 import java.util.List;
 
 public class ProcessMapper {

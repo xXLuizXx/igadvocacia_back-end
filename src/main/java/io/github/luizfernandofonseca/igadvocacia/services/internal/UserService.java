@@ -4,7 +4,7 @@ import io.github.luizfernandofonseca.igadvocacia.entities.Users;
 import io.github.luizfernandofonseca.igadvocacia.exeption.EntityNotFoundException;
 import io.github.luizfernandofonseca.igadvocacia.exeption.InvalidPasswordException;
 import io.github.luizfernandofonseca.igadvocacia.exeption.UserUniqueViolationExeption;
-import io.github.luizfernandofonseca.igadvocacia.repositories.UserRespository;
+import io.github.luizfernandofonseca.igadvocacia.repository.UserRespository;
 import io.github.luizfernandofonseca.igadvocacia.services.UserServiceInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;

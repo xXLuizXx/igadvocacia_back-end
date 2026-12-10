@@ -25,6 +25,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  data:
+    web:
+      pageable:
+        serialization-mode: via-dto
 
 springdoc:
   api-docs:
