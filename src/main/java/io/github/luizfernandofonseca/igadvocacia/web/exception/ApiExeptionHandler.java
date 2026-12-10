@@ -6,6 +6,8 @@ import io.github.luizfernandofonseca.igadvocacia.exeption.NumberProcesseUniqueVi
 import io.github.luizfernandofonseca.igadvocacia.exeption.UserUniqueViolationExeption;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.access.AccessDeniedException;
@@ -20,6 +22,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Slf4j
+// Prioridade sobre o ProblemDetailsExceptionHandler do Boot (ativado por spring.mvc.problem-details.enabled)
+@Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
 public class ApiExeptionHandler {
 
